@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель — PixelVault{% endblock %}
+{% block content %}
+
+<section class="page-head">
+    <div>
+        <span class="eyebrow">УПРАВЛЕНИЕ ПРОЕКТОМ</span>
+        <h1>Админ-панель</h1>
+        <p class="muted">Пополняйте кошельки, меняйте каталог и следите за активностью игроков.</p>
+    </div>
+    <a href="{{ url_for('health') }}" class="btn btn-outline" target="_blank">Проверка здоровья ↗</a>
+</section>
+
+<div class="stat-strip">
+    <div class="stat-card"><span class="stat-icon">👥</span><div><b>{{ totals.users }}</b><small>пользователей</small></div></div>
+    <div class="stat-card"><span class="stat-icon">🎮</span><div><b>{{ totals.games }}</b><small>игр в каталоге</small></div></div>
+    <div class="stat-card"><span class="stat-icon">🛒</span><div><b>{{ totals.sales }}</b><small>покупок</small></div></div>
+    <div class="stat-card"><span class="stat-icon">💰</span><div><b>${{ "%.2f"|format(totals.revenue) }}</b><small>оборота (виртуального)</small></div></div>
+    <div class="stat-card"><span class="stat-icon">📡</span><div><b>{{ totals.events }}</b><small>событий</small></div></div>
+</div>
+
+<div class="admin-grid">
+    <div class="stack">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>💳 Начисление бонусов</h2>
+                {% if edit_game %}<a href="{{ url_for('admin') }}" class="reset-link">Отменить редактирование ×</a>{% endif %}
+            </div>
+            <form method="POST" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="add_funds">
+                <label for="fund-user">Пользователь</label>
+                <select name="username" id="fund-user">
+                    {% for u in users %}
+                    <option value="{{ u.username }}">{{ u.username }} · ${{ "%.2f"|format(u.wallet_balance) }} · {{ u.owned }} игр</option>
+                    {% endfor %}
+                </select>
+                <label for="fund-amount">Сумма, $</label>
+                <input type="number" step="0.01" min="0.01" max="100000" name="amount" id="fund-amount" required value="50.00">
+                <button type="submit" class="btn btn-buy">Начислить</button>
+            </form>
+        </section>
+
+        <section class="panel" id="game-form">
+            <h2>{{ '✏️ Редактировать игру' if edit_game else '🎮 Добавить игру' }}</h2>
+            <form method="POST" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="action" value="{{ 'edit_game' if edit_game else 'add_game' }}">
+                {% if edit_game %}<input type="hidden" name="game_id" value="{{ edit_game.id }}">{% endif %}
+
+                <label for="g-title">Название</label>
+                <input type="text" name="title" id="g-title" required value="{{ edit_game.title if edit_game else '' }}" placeholder="Например: Sudoku">
+
+                <label for="g-genre">Жанр</label>
+                <input type="text" name="genre" id="g-genre" required value="{{ edit_game.genre if edit_game else '' }}" placeholder="Puzzle / Logic">
+
+                <label for="g-edition">Издание</label>
+                <select name="edition" id="g-edition">
+                    {% for ed in ['Standard', 'Deluxe', 'Indie'] %}
+                    <option value="{{ ed }}" {{ 'selected' if edit_game and edit_game.edition == ed }}>{{ ed }} Edition</option>
+                    {% endfor %}
+                </select>
+
+                <div class="form-row">
+                    <div>
+                        <label for="g-price">Цена, $</label>
+                        <input type="number" step="0.01" min="0" max="10000" name="base_price" id="g-price" required value="{{ edit_game.base_price if edit_game else 4.99 }}">
+                    </div>
+                    <div>
+                        <label for="g-discount">Скидка, %</label>
+                        <input type="number" min="0" max="95" name="discount_percent" id="g-discount" value="{{ edit_game.discount_percent if edit_game else 0 }}">
+                    </div>
+                </div>
+
+                <label for="g-script">Файл в games_repo/ (папка/файл.py)</label>
+                <input type="text" name="script_name" id="g-script" required value="{{ edit_game.script_name if edit_game else '' }}" placeholder="breakout/breakout.py">
+
+                <label for="g-cover">Обложка (/static/covers/…)</label>
+                <input type="text" name="cover_url" id="g-cover" value="{{ edit_game.cover_url if edit_game else '' }}" placeholder="/static/covers/breakout.svg">
+
+                <label for="g-controls">Управление (подсказка на странице игры)</label>
+                <input type="text" name="controls" id="g-controls" value="{{ edit_game.controls if edit_game else '' }}" placeholder="Стрелки: движение · Space: выстрел">
+
+                <label for="g-year">Год</label>
+                <input type="number" name="release_year" id="g-year" min="2000" max="2100" value="{{ edit_game.release_year if edit_game else 2026 }}">
+
+                <label for="g-desc">Описание</label>
+                <textarea name="description" id="g-desc" rows="2" maxlength="500" required>{{ edit_game.description if edit_game else '' }}</textarea>
+                <button type="submit" class="btn btn-buy">{{ 'Сохранить изменения' if edit_game else 'Опубликовать игру' }}</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>👤 Игроки</h2>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Логин</th><th>Баланс</th><th>Игр</th><th>Потрачено</th></tr></thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>{{ u.username }}{% if u.is_admin %} <span class="mini-badge">admin</span>{% endif %}</td>
+                            <td>${{ "%.2f"|format(u.wallet_balance) }}</td>
+                            <td>{{ u.owned }}</td>
+                            <td>${{ "%.2f"|format(u.spent) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div class="stack">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Каталог магазина ({{ games|length }})</h2>
+                <span class="muted">сначала новые</span>
+            </div>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Игра</th><th>Цена</th><th>Файл</th><th>Действия</th></tr></thead>
+                    <tbody>
+                        {% for g in games %}
+                        <tr>
+                            <td><strong>{{ g.title }}</strong><br><small class="muted">{{ g.genre }}</small></td>
+                            <td>${{ "%.2f"|format(g.base_price) }}{% if g.discount_percent %} <span class="mini-badge">−{{ g.discount_percent }}%</span>{% endif %}</td>
+                            <td><code>{{ g.script_name }}</code></td>
+                            <td class="row-actions">
+                                <a href="{{ url_for('admin', edit=g.id) }}" class="btn btn-tiny">✏️</a>
+                                <form method="POST" action="{{ url_for('delete_game', game_id=g.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="btn btn-danger btn-tiny" onclick="return confirm('Удалить «{{ g.title }}» из каталога?')">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>📡 Последние события</h2>
+            <ul class="admin-log">
+                {% for log in logs %}
+                <li><time>{{ log.created_at }}</time><span>{{ log.message }}</span></li>
+                {% else %}
+                <li class="muted">Событий пока нет.</li>
+            {% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>
+{% endblock %}

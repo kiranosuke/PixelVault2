@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288">
+  <title>PixelVault — Flappy</title>
+  <desc>Sunset sky with scrolling pipes and a small yellow bird.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a5c"/>
+      <stop offset="0.55" stop-color="#7b3a9c"/>
+      <stop offset="1" stop-color="#ff9a6a"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f6048"/>
+      <stop offset="0.5" stop-color="#65e39a"/>
+      <stop offset="1" stop-color="#0f6048"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="288" fill="url(#sky)"/>
+  <circle cx="414" cy="92" r="42" fill="#ffd77a" opacity="0.95"/>
+  <circle cx="414" cy="92" r="28" fill="#fff0b0" opacity="0.85"/>
+
+  <g fill="#e9e9ff" opacity="0.75">
+    <rect x="42" y="70" width="70" height="14"/>
+    <rect x="58" y="58" width="38" height="24"/>
+    <rect x="84" y="64" width="30" height="18"/>
+    <rect x="250" y="122" width="58" height="12"/>
+    <rect x="262" y="112" width="34" height="20"/>
+  </g>
+
+  <g shape-rendering="crispEdges">
+    <rect x="150" y="0" width="54" height="118" fill="url(#pipe)" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="144" y="112" width="66" height="14" fill="#65e39a" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="150" y="182" width="54" height="70" fill="url(#pipe)" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="144" y="176" width="66" height="14" fill="#65e39a" stroke="#0b3f34" stroke-width="4"/>
+
+    <rect x="330" y="0" width="50" height="84" fill="url(#pipe)" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="324" y="78" width="62" height="14" fill="#65e39a" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="330" y="154" width="50" height="100" fill="url(#pipe)" stroke="#0b3f34" stroke-width="4"/>
+    <rect x="324" y="148" width="62" height="14" fill="#65e39a" stroke="#0b3f34" stroke-width="4"/>
+  </g>
+
+  <g transform="translate(116 146)">
+    <circle r="22" fill="#ffd23f" stroke="#1b2145" stroke-width="4"/>
+    <path d="M-14 -2 L2 -10 L-10 8 Z" fill="#fff0a0"/>
+    <circle cx="9" cy="-8" r="7" fill="#fff"/>
+    <circle cx="11" cy="-8" r="3" fill="#18203a"/>
+    <path d="M18 2 L32 7 L18 12 Z" fill="#ff8a4d"/>
+  </g>
+
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="252" width="512" height="36" fill="#294a3b"/>
+    <rect x="0" y="252" width="512" height="6" fill="#8ff0a6"/>
+    <g fill="#3c6b4f">
+      <rect x="12" y="266" width="26" height="6"/><rect x="68" y="278" width="26" height="6"/>
+      <rect x="124" y="266" width="26" height="6"/><rect x="180" y="278" width="26" height="6"/>
+      <rect x="236" y="266" width="26" height="6"/><rect x="292" y="278" width="26" height="6"/>
+      <rect x="348" y="266" width="26" height="6"/><rect x="404" y="278" width="26" height="6"/>
+      <rect x="460" y="266" width="26" height="6"/>
+    </g>
+  </g>
+
+  <text x="256" y="238" text-anchor="middle" font-family="monospace" font-size="44" font-weight="bold" fill="#ffe15c" stroke="#2a1447" stroke-width="7" paint-order="stroke">FLAPPY</text>
+</svg>

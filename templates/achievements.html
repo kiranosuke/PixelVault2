@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Достижения — PixelVault{% endblock %}
+{% block content %}
+
+<section class="page-head">
+    <div>
+        <span class="eyebrow">ВАШ ПРОГРЕСС</span>
+        <h1>Достижения</h1>
+        <p class="muted">Играйте, коллекционируйте и открывайте новые значки. Прогресс считается автоматически.</p>
+    </div>
+    <div class="ach-total">
+        <b>{{ achievements|length }} / 10</b>
+        <small>открыто</small>
+    </div>
+</section>
+
+<div class="stat-strip">
+    <div class="stat-card"><span class="stat-icon">🎮</span><div><b>{{ context.owned }}</b><small>игр куплено</small></div></div>
+    <div class="stat-card"><span class="stat-icon">▶️</span><div><b>{{ context.launches }}</b><small>запусков игр</small></div></div>
+    <div class="stat-card"><span class="stat-icon">✍️</span><div><b>{{ context.reviews }}</b><small>отзывов</small></div></div>
+    <div class="stat-card"><span class="stat-icon">💜</span><div><b>{{ context.favorites }}</b><small>в избранном</small></div></div>
+</div>
+
+<div class="achievement-grid">
+    {% for a in achievements %}
+    <article class="achievement-card {{ 'unlocked' if a.unlocked }}">
+        <div class="ach-icon">{{ a.icon }}</div>
+        <div class="ach-body">
+            <div class="ach-head">
+                <h3>{{ a.title }}</h3>
+                {% if a.unlocked %}<span class="ach-check">✓</span>{% endif %}
+            </div>
+            <p>{{ a.description }}</p>
+            <div class="progress"><span style="width: {{ a.percent }}%"></span></div>
+            <small>{{ a.current }} / {{ a.target }}{% if a.unlocked %} · открыто{% endif %}</small>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+<section class="panel ach-hint">
+    <h2>Как открывать новые?</h2>
+    <p class="muted">Каждая покупка, запуск, отзыв и добавление в избранное приближают вас к следующему значку. Заглядывайте сюда после игровой сессии.</p>
+    <a href="{{ url_for('store') }}" class="btn btn-buy">Выбрать игру →</a>
+</section>
+{% endblock %}

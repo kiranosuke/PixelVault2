@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — PixelVault{% endblock %}
+{% block content %}
+
+<div class="auth-wrap">
+    <div class="auth-art" aria-hidden="true">
+        <div class="auth-art-grid"></div>
+        <div class="auth-art-title">JOIN<br><span>THE VAULT</span></div>
+        <div class="auth-art-tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Стартовый бонус $25 на первый закуп</p>
+    </div>
+
+    <div class="auth-card">
+        <span class="eyebrow">НОВЫЙ ИГРОК</span>
+        <h2>Создать аккаунт</h2>
+        <p class="auth-sub">Регистрация займёт меньше минуты. На старте — $25 бонусов.</p>
+        <form method="POST" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="reg-name">Логин</label>
+            <input type="text" name="username" id="reg-name" required minlength="3" maxlength="24" placeholder="Gamer2026" autofocus autocomplete="username">
+            <label for="reg-pass">Пароль</label>
+            <input type="password" name="password" id="reg-pass" required minlength="4" placeholder="••••" autocomplete="new-password">
+            <button type="submit" class="btn btn-buy">Создать аккаунт →</button>
+        </form>
+        <p class="auth-foot">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+        <p class="hint">Пароли хранятся в хэшированном виде.</p>
+    </div>
+</div>
+{% endblock %}

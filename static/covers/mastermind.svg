@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288" role="img" aria-label="Mastermind">
+  <title>Mastermind</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#210d33"/>
+      <stop offset="0.5" stop-color="#38115a"/>
+      <stop offset="1" stop-color="#5b1552"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="288" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.08">
+    <rect x="22" y="26" width="5" height="5"/><rect x="482" y="40" width="5" height="5"/>
+    <rect x="38" y="256" width="5" height="5"/><rect x="466" y="252" width="5" height="5"/>
+  </g>
+  <g shape-rendering="crispEdges" transform="translate(40 52)">
+    <rect x="-10" y="-10" width="258" height="212" rx="10" fill="#120a26" opacity="0.75"/>
+    <g fill="#6b3fa0" opacity="0.5">
+      <rect x="0" y="0" width="236" height="24"/><rect x="0" y="32" width="236" height="24"/>
+      <rect x="0" y="64" width="236" height="24"/><rect x="0" y="96" width="236" height="24"/>
+      <rect x="0" y="128" width="236" height="24"/><rect x="0" y="160" width="236" height="24"/>
+    </g>
+    <g>
+      <circle cx="26" cy="12" r="9" fill="#ff5768"/><circle cx="62" cy="12" r="9" fill="#f6cc48"/>
+      <circle cx="98" cy="12" r="9" fill="#4cce7c"/><circle cx="134" cy="12" r="9" fill="#5498f0"/>
+      <circle cx="182" cy="8" r="5" fill="#ff5768"/><circle cx="204" cy="8" r="5" fill="#ff5768"/>
+      <circle cx="182" cy="20" r="5" fill="#eef2ff"/><circle cx="204" cy="20" r="5" fill="#3b2a5e"/>
+    </g>
+    <g>
+      <circle cx="26" cy="44" r="9" fill="#ff5768"/><circle cx="62" cy="44" r="9" fill="#ff5768"/>
+      <circle cx="98" cy="44" r="9" fill="#b26eee"/><circle cx="134" cy="44" r="9" fill="#46d2d6"/>
+      <circle cx="182" cy="40" r="5" fill="#ff5768"/><circle cx="204" cy="40" r="5" fill="#eef2ff"/>
+      <circle cx="182" cy="52" r="5" fill="#eef2ff"/><circle cx="204" cy="52" r="5" fill="#3b2a5e"/>
+    </g>
+    <g>
+      <circle cx="26" cy="76" r="9" fill="#f6cc48"/><circle cx="62" cy="76" r="9" fill="#4cce7c"/>
+      <circle cx="98" cy="76" r="9" fill="#5498f0"/><circle cx="134" cy="76" r="9" fill="#46d2d6"/>
+      <circle cx="182" cy="72" r="5" fill="#eef2ff"/><circle cx="204" cy="72" r="5" fill="#eef2ff"/>
+      <circle cx="182" cy="84" r="5" fill="#3b2a5e"/><circle cx="204" cy="84" r="5" fill="#3b2a5e"/>
+    </g>
+    <g fill="none" stroke="#b98ce0" stroke-width="2">
+      <circle cx="26" cy="108" r="9"/><circle cx="62" cy="108" r="9"/>
+      <circle cx="98" cy="108" r="9"/><circle cx="134" cy="108" r="9"/>
+    </g>
+    <g fill="none" stroke="#7c58ac" stroke-width="2">
+      <circle cx="26" cy="140" r="9"/><circle cx="62" cy="140" r="9"/>
+      <circle cx="98" cy="140" r="9"/><circle cx="134" cy="140" r="9"/>
+    </g>
+    <g fill="none" stroke="#7c58ac" stroke-width="2">
+      <circle cx="26" cy="172" r="9"/><circle cx="62" cy="172" r="9"/>
+      <circle cx="98" cy="172" r="9"/><circle cx="134" cy="172" r="9"/>
+    </g>
+  </g>
+  <g font-family="Verdana, DejaVu Sans, sans-serif" font-weight="800" text-anchor="middle">
+    <text x="386" y="96" font-size="18" fill="#ff8ac4" letter-spacing="4">CODE BREAKER</text>
+    <text x="384" y="150" font-size="38" fill="#1a0a2c" opacity="0.5">MASTERMIND</text>
+    <text x="380" y="145" font-size="38" fill="#ffffff">MASTERMIND</text>
+    <text x="380" y="184" font-size="16" fill="#f4b8e0">4 pegs · 6 colours · 10 tries</text>
+  </g>
+  <g shape-rendering="crispEdges">
+    <rect x="296" y="212" width="32" height="14" fill="#ff5768"/>
+    <rect x="336" y="212" width="32" height="14" fill="#f6cc48"/>
+    <rect x="376" y="212" width="32" height="14" fill="#4cce7c"/>
+    <rect x="416" y="212" width="32" height="14" fill="#5498f0"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288">
+  <title>PixelVault — Pac-Man</title>
+  <desc>Neon maze with a yellow pac-man, dots and three ghosts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081033"/>
+      <stop offset="0.55" stop-color="#141a56"/>
+      <stop offset="1" stop-color="#3a1160"/>
+    </linearGradient>
+    <linearGradient id="maze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6aa8ff"/>
+      <stop offset="1" stop-color="#2745d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="288" fill="url(#bg)"/>
+  <g opacity="0.22" fill="#51a8ff">
+    <rect x="0" y="230" width="512" height="2"/>
+    <rect x="0" y="252" width="512" height="2"/>
+    <rect x="0" y="274" width="512" height="2"/>
+  </g>
+
+  <g shape-rendering="crispEdges" opacity="0.92" fill="none" stroke="url(#maze)" stroke-width="7">
+    <rect x="44" y="52" width="424" height="176" rx="8"/>
+    <path d="M88 52v44h56v44h-56v88 M424 52v44h-56v44h56v88"/>
+    <path d="M188 52v62h136V52 M188 170v58 M324 170v58"/>
+    <path d="M144 96h56 M312 96h56 M232 114v40h48v-40"/>
+  </g>
+
+  <g fill="#ffd889">
+    <circle cx="72" cy="80" r="4"/><circle cx="106" cy="80" r="4"/><circle cx="140" cy="80" r="4"/>
+    <circle cx="188" cy="80" r="4"/><circle cx="222" cy="80" r="4"/><circle cx="256" cy="80" r="4"/>
+    <circle cx="290" cy="80" r="4"/><circle cx="324" cy="80" r="4"/><circle cx="358" cy="80" r="4"/>
+    <circle cx="406" cy="80" r="4"/><circle cx="440" cy="80" r="4"/>
+    <circle cx="72" cy="196" r="4"/><circle cx="106" cy="196" r="4"/><circle cx="140" cy="196" r="4"/>
+    <circle cx="188" cy="196" r="4"/><circle cx="222" cy="196" r="4"/><circle cx="256" cy="196" r="4"/>
+    <circle cx="290" cy="196" r="4"/><circle cx="324" cy="196" r="4"/><circle cx="358" cy="196" r="4"/>
+    <circle cx="406" cy="196" r="4"/><circle cx="440" cy="196" r="4"/>
+    <circle cx="72" cy="220" r="6"/><circle cx="440" cy="220" r="6"/>
+  </g>
+
+  <g transform="translate(254 154)">
+    <circle r="31" fill="#ffe23c"/>
+    <path d="M0 0 L31 -17 L31 17 Z" fill="#141a56"/>
+    <circle cx="-2" cy="-13" r="3" fill="#18203a"/>
+  </g>
+
+  <g transform="translate(332 138)">
+    <path d="M-18 4a18 18 0 0 1 36 0v22l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#ff4858"/>
+    <circle cx="-7" cy="2" r="6" fill="#fff"/><circle cx="7" cy="2" r="6" fill="#fff"/>
+    <circle cx="-6" cy="3" r="2.5" fill="#18203a"/><circle cx="8" cy="3" r="2.5" fill="#18203a"/>
+  </g>
+  <g transform="translate(374 178)">
+    <path d="M-18 4a18 18 0 0 1 36 0v22l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#ff8fc8"/>
+    <circle cx="-7" cy="2" r="6" fill="#fff"/><circle cx="7" cy="2" r="6" fill="#fff"/>
+    <circle cx="-6" cy="3" r="2.5" fill="#18203a"/><circle cx="8" cy="3" r="2.5" fill="#18203a"/>
+  </g>
+  <g transform="translate(142 180)">
+    <path d="M-18 4a18 18 0 0 1 36 0v22l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#42e0ea"/>
+    <circle cx="-7" cy="2" r="6" fill="#fff"/><circle cx="7" cy="2" r="6" fill="#fff"/>
+    <circle cx="-6" cy="3" r="2.5" fill="#18203a"/><circle cx="8" cy="3" r="2.5" fill="#18203a"/>
+  </g>
+
+  <text x="256" y="270" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#ffe23c" stroke="#0b1030" stroke-width="6" paint-order="stroke">PAC-MAN</text>
+</svg>

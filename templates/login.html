@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Вход — PixelVault{% endblock %}
+{% block content %}
+
+<div class="auth-wrap">
+    <div class="auth-art" aria-hidden="true">
+        <div class="auth-art-grid"></div>
+        <div class="auth-art-title">PLAY<br><span>MORE</span></div>
+        <div class="auth-art-tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>25+ мини-игр · коллекция · достижения</p>
+    </div>
+
+    <div class="auth-card">
+        <span class="eyebrow">СНОВА В ИГРЕ</span>
+        <h2>С возвращением 👋</h2>
+        <p class="auth-sub">Войдите, чтобы открыть магазин, библиотеку и достижения.</p>
+        <form method="POST" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ next }}">
+            <label for="login-name">Логин</label>
+            <input type="text" name="username" id="login-name" required placeholder="PlayerOne" autofocus autocomplete="username">
+            <label for="login-pass">Пароль</label>
+            <input type="password" name="password" id="login-pass" required placeholder="••••" autocomplete="current-password">
+            <label class="check check-remember"><input type="checkbox" name="remember"> Запомнить меня</label>
+            <button type="submit" class="btn btn-buy">Войти →</button>
+        </form>
+        <p class="auth-foot">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+        <p class="hint">Демо-аккаунты:<br><b>admin / admin</b> · <b>PlayerOne / 123</b></p>
+    </div>
+</div>
+{% endblock %}

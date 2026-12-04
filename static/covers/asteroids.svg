@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288" role="img" aria-label="Asteroids">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05131f"/><stop offset="0.5" stop-color="#0a2434"/><stop offset="1" stop-color="#1a0f2b"/></linearGradient>
+    <radialGradient id="nebula" cx="0.7" cy="0.3" r="0.6"><stop offset="0" stop-color="#06b6d4" stop-opacity="0.22"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="288" fill="url(#abg)"/>
+  <rect width="512" height="288" fill="url(#nebula)"/>
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="44" cy="56" r="1.5"/><circle cx="120" cy="40" r="1"/><circle cx="210" cy="70" r="1.5"/>
+    <circle cx="300" cy="36" r="1"/><circle cx="392" cy="80" r="1.5"/><circle cx="470" cy="48" r="1"/>
+    <circle cx="72" cy="190" r="1"/><circle cx="440" cy="212" r="1.5"/><circle cx="350" cy="168" r="1"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="#29364b">
+    <polygon points="86,108 112,96 138,110 145,136 126,156 98,152 80,132"/>
+    <polygon points="366,150 382,134 404,140 414,160 402,180 378,184 360,170"/>
+    <polygon points="438,76 450,68 464,74 468,88 458,98 444,96"/>
+    <polygon points="42,222 52,214 64,218 68,230 60,240 48,238"/>
+    <polygon points="258,220 268,212 280,218 284,230 274,238 262,234"/>
+  </g>
+  <g stroke="#64748b" stroke-width="1" fill="none" opacity="0.7">
+    <path d="M96 105 L118 130 L140 112"/><path d="M376 152 L398 166 L410 148"/>
+  </g>
+  <g transform="translate(250,144)">
+    <path d="M0 -27 L19 20 L0 11 L-19 20 Z" fill="#123449" stroke="#67e8f9" stroke-width="2.5"/>
+    <path d="M-5 13 L0 31 L5 13 Z" fill="#fb923c"/>
+    <rect x="-3" y="-8" width="6" height="6" fill="#e0f2fe"/>
+  </g>
+  <g fill="#fde047">
+    <rect x="286" y="100" width="5" height="12" rx="2"/><rect x="214" y="106" width="5" height="12" rx="2"/>
+  </g>
+  <text x="256" y="52" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="42" font-weight="800" letter-spacing="6" fill="#ffffff">ASTEROIDS</text>
+  <text x="256" y="280" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="4" fill="#67e8f9">SURVIVE THE FIELD</text>
+</svg>

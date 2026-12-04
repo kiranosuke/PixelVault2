@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Библиотека — PixelVault{% endblock %}
+{% block content %}
+
+<section class="page-head">
+    <div>
+        <span class="eyebrow">ВАША КОЛЛЕКЦИЯ</span>
+        <h1>Моя библиотека <span class="muted">({{ my_games|length }})</span></h1>
+        <p class="muted">Все купленные игры в одном месте. Нажмите «Играть», чтобы открыть отдельное окно Pygame.</p>
+    </div>
+    <a href="{{ url_for('store') }}" class="btn btn-outline">+ Добавить игры</a>
+</section>
+
+<div class="stat-strip">
+    <div class="stat-card"><span class="stat-icon">🎮</span><div><b>{{ stats.owned }}</b><small>игр в библиотеке</small></div></div>
+    <div class="stat-card"><span class="stat-icon">💸</span><div><b>${{ "%.2f"|format(stats.spent) }}</b><small>потрачено на игры</small></div></div>
+    <div class="stat-card"><span class="stat-icon">▶️</span><div><b>{{ stats.launches }}</b><small>запусков</small></div></div>
+    <div class="stat-card"><span class="stat-icon">💜</span><div><b>{{ favorites }}</b><small>в избранном</small></div></div>
+</div>
+
+<div class="toolbar toolbar-library">
+    <div class="chips">
+        <a href="{{ url_for('library') }}" class="{{ 'active' if sort == 'recent' }}">🕒 Недавние</a>
+        <a href="{{ url_for('library', sort='played') }}" class="{{ 'active' if sort == 'played' }}">▶ Часто играл</a>
+        <a href="{{ url_for('library', sort='title') }}" class="{{ 'active' if sort == 'title' }}">🔤 По алфавиту</a>
+        <a href="{{ url_for('library', sort='spent') }}" class="{{ 'active' if sort == 'spent' }}">💰 Дороже</a>
+    </div>
+    <a href="{{ url_for('achievements') }}" class="link-more">Мои достижения →</a>
+</div>
+
+<div class="grid library-grid">
+    {% for item in my_games %}
+    <article class="card card-owned">
+        <div class="cover" style="background-image: url('{{ item.cover_url }}')">
+            <a href="{{ url_for('game_detail', game_id=item.game_id) }}" class="cover-link" aria-label="Подробнее о {{ item.title }}"></a>
+            <div class="cover-top">
+                <span class="badge">{{ item.edition }}</span>
+                <div class="cover-actions">
+                    {% if item.favorite %}<span class="fav-tag">♥</span>{% endif %}
+                </div>
+            </div>
+            <div class="cover-bottom">
+                <span class="plays">▶ {{ item.launches }} запусков</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="meta">{{ item.genre }}</div>
+            <h3 class="card-title"><a href="{{ url_for('game_detail', game_id=item.game_id) }}">{{ item.title }}</a></h3>
+            <p class="paid">Оплачено: <strong>{{ item.payment_method }}</strong></p>
+            {% if item.last_played %}<p class="paid small">Последний запуск: {{ item.last_played }}</p>{% endif %}
+            <div class="library-actions">
+                <form method="POST" action="{{ url_for('launch_game', game_id=item.game_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-play">▶ Играть</button>
+                </form>
+                <a href="{{ url_for('game_detail', game_id=item.game_id) }}" class="btn btn-detail">Подробнее</a>
+            </div>
+        </div>
+    </article>
+    {% else %}
+    <div class="empty-state">
+        <span>📚</span>
+        <h3>Библиотека пока пустая</h3>
+        <p>Загляните в магазин и выберите игру по душе.</p>
+        <a href="{{ url_for('store') }}" class="btn btn-buy">Перейти в магазин</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

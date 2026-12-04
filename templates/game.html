@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} — PixelVault{% endblock %}
+{% block content %}
+
+<nav class="breadcrumbs">
+    <a href="{{ url_for('store') }}">Магазин</a><span>/</span><span>{{ game.title }}</span>
+</nav>
+
+<div class="detail-layout">
+    <div class="detail-main">
+        <div class="detail-hero panel">
+            <div class="detail-cover" style="background-image: url('{{ game.cover_url }}')" role="img" aria-label="Обложка {{ game.title }}">
+                {% if game.discount_percent > 0 %}<span class="discount discount-large">−{{ game.discount_percent }}%</span>{% endif %}
+            </div>
+            <div class="detail-info">
+                <div class="detail-tags">
+                    <span class="tag tag-edition">{{ badge }}</span>
+                    <span class="tag">{{ game.genre }}</span>
+                    <span class="tag">🧩 {{ game.release_year }}</span>
+                </div>
+                <h1>{{ game.title }}</h1>
+                <div class="rating-row">
+                    <div class="stars"><span style="width: {{ rating * 20 }}%">★★★★★</span></div>
+                    <strong>{{ "%.1f"|format(rating) }}</strong>
+                    <span class="muted">· {{ review_count }} отзывов</span>
+                </div>
+                <p class="detail-desc">{{ game.description }}</p>
+
+                <div class="detail-facts">
+                    <div><small>Жанр</small><strong>{{ game.genre }}</strong></div>
+                    <div><small>Издание</small><strong>{{ game.edition }}</strong></div>
+                    <div><small>Запусков</small><strong>{{ launches }}</strong></div>
+                    <div><small>Обновлено</small><strong>{{ last_played or '—' }}</strong></div>
+                </div>
+
+                <div class="detail-buy">
+                    <div class="price-row price-row-large">
+                        <span class="price js-price" data-price="{{ price.discounted }}" data-tax="{{ "%.2f"|format(price.final - price.discounted) }}">${{ "%.2f"|format(price.final) }}</span>
+                        {% if game.discount_percent > 0 %}<span class="old-price">${{ "%.2f"|format(price.base) }}</span>{% endif %}
+                        <span class="tax-note">с налогом 5%</span>
+                    </div>
+                    {% if owned %}
+                    <div class="detail-actions">
+                        <form method="POST" action="{{ url_for('launch_game', game_id=game.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-play">▶ Запустить игру</button>
+                        </form>
+                        <a href="{{ url_for('library') }}" class="btn btn-outline">В библиотеку</a>
+                    </div>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('buy', game_id=game.id) }}" class="detail-purchase">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="next" value="{{ request.full_path }}">
+                        <select name="payment_method" class="select">
+                            <option value="wallet">Кошелёк PixelVault</option>
+                            <option value="card">Банковская карта (демо)</option>
+                            <option value="crypto">USDT (демо)</option>
+                        </select>
+                        <label class="check"><input type="checkbox" name="apply_tax" class="js-tax" checked> Включить налог 5%</label>
+                        <button type="submit" class="btn btn-buy">Купить за $<span class="js-price-value">{{ "%.2f"|format(price.final) }}</span></button>
+                    </form>
+                    {% endif %}
+                </div>
+
+                <form method="POST" action="{{ url_for('toggle_favorite', game_id=game.id) }}" class="fav-detail">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="next" value="{{ request.full_path }}">
+                    <button class="btn btn-fav {{ 'is-fav' if favorite }}" type="submit">{{ '♥ В избранном' if favorite else '♡ В избранное' }}</button>
+                </form>
+            </div>
+        </div>
+
+        <section class="panel controls-panel">
+            <h2>⌨️ Управление</h2>
+            <p>{{ game.controls or 'Подсказки по управлению появятся прямо в окне игры.' }}</p>
+            <div class="control-keys">
+                <span><kbd>Esc</kbd> выход</span>
+                <span><kbd>R</kbd> новая игра</span>
+                <span><kbd>Мышь</kbd> меню и выбор</span>
+            </div>
+            <p class="muted small">Игра запускается отдельным окном на том компьютере, где работает сервер.</p>
+        </section>
+
+        <section class="panel reviews-panel">
+            <div class="panel-head">
+                <h2>💬 Отзывы игроков</h2>
+                <span class="muted">{{ review_count }}</span>
+            </div>
+
+            {% if owned %}
+            <form method="POST" action="{{ url_for('add_review', game_id=game.id) }}" class="review-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="rating">Ваша оценка</label>
+                <select name="rating" id="rating" class="select select-small">
+                    {% for n in range(5, 0, -1) %}
+                    <option value="{{ n }}" {{ 'selected' if my_review and my_review.rating == n }}>{{ '★' * n }}</option>
+                    {% endfor %}
+                </select>
+                <textarea name="comment" rows="2" maxlength="500" placeholder="Что понравилось в игре?" required>{{ my_review.comment if my_review else '' }}</textarea>
+                <button class="btn btn-buy btn-small" type="submit">{{ 'Обновить отзыв' if my_review else 'Оставить отзыв' }}</button>
+            </form>
+            {% else %}
+            <p class="muted">Купите игру, чтобы оставить отзыв.</p>
+            {% endif %}
+
+            <div class="review-list">
+                {% for r in reviews %}
+                <article class="review">
+                    <div class="review-avatar">{{ r.username[0]|upper }}</div>
+                    <div>
+                        <div class="review-head">
+                            <strong>{{ r.username }}</strong>
+                            <span class="stars stars-small"><span style="width: {{ r.rating * 20 }}%">★★★★★</span></span>
+                            <time>{{ r.created_at }}</time>
+                        </div>
+                        <p>{{ r.comment }}</p>
+                    </div>
+                </article>
+                {% else %}
+                <p class="muted">Отзывов пока нет — будьте первым!</p>
+            {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <aside class="sidebar">
+        <section class="panel">
+            <h4>🎯 Похожие игры</h4>
+            <p class="muted">Найдите другие игры того же жанра через фильтр в каталоге.</p>
+            <a href="{{ url_for('store', genre=game.genre.split(' / ')[0]) }}" class="btn btn-outline">Найти похожие →</a>
+        </section>
+        <section class="panel">
+            <h4>🛡️ Безопасно и локально</h4>
+            <p class="muted">Все игры хранятся в папке <code>games_repo/</code> и запускаются локально. Никаких внешних загрузок.</p>
+        </section>
+    </aside>
+</div>
+{% endblock %}

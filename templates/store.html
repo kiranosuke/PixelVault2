@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-text">
+        <span class="hero-tag">✦ МАГАЗИН И ЛАУНЧЕР МИНИ-ИГР</span>
+        <h1>Твоя коллекция <span>начинается здесь</span></h1>
+        <p>Аркады, головоломки, настолки и классика. Покупайте за бонусы, запускайте в один клик и собирайте достижения.</p>
+        <div class="hero-stats">
+            <div><b>{{ totals.games_count }}</b><small>игр в каталоге</small></div>
+            <div><b>{{ categories|length }}</b><small>жанров</small></div>
+            <div><b>{{ owned_count }}</b><small>у вас в библиотеке</small></div>
+            <div><b>8</b><small>паттернов проектирования</small></div>
+        </div>
+        <div class="hero-actions">
+            <a href="#catalog" class="btn btn-hero">Смотреть каталог <span>→</span></a>
+            <a href="{{ url_for('library') }}" class="btn btn-hero-ghost">Моя библиотека</a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <i style="--d:0s"></i><i style="--d:.25s"></i><i style="--d:.5s"></i>
+        <i style="--d:.75s"></i><i style="--d:1s"></i><i style="--d:1.25s"></i>
+        <i style="--d:.4s"></i><i style="--d:.9s"></i><i style="--d:1.4s"></i>
+    </div>
+</section>
+
+{% if featured %}
+<section class="featured">
+    <div class="featured-head">
+        <div>
+            <span class="eyebrow">В ЦЕНТРЕ ВНИМАНИЯ</span>
+            <h2>Популярное прямо сейчас</h2>
+        </div>
+        <a href="{{ url_for('store', sort='popular') }}" class="link-more">Все популярные →</a>
+    </div>
+    <div class="featured-grid">
+        {% for item in featured %}
+        {% set g = item.obj %}
+        <a class="feature-card" href="{{ url_for('game_detail', game_id=g.id) }}">
+            <div class="feature-cover" style="background-image: url('{{ g.cover_url }}')"></div>
+            <div class="feature-info">
+                <span class="feature-rank">#{{ loop.index }}</span>
+                <div>
+                    <strong>{{ g.title }}</strong>
+                    <small>{{ g.genre }}</small>
+                </div>
+                <span class="feature-plays">▶ {{ item.launches }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<div class="toolbar" id="catalog">
+    <div class="chips">
+        <a href="{{ url_for('store', q=search or None, sort=sort) }}" class="{{ 'active' if not genre_filter and not mine and not on_sale }}">✨ Все</a>
+        <a href="{{ url_for('store', q=search or None, sale=1, sort=sort) }}" class="{{ 'active' if on_sale }}">🔥 Скидки</a>
+        <a href="{{ url_for('store', q=search or None, mine=1, sort=sort) }}" class="{{ 'active' if mine }}">📚 Купленные</a>
+        {% for key, label, icon in categories %}
+        <a href="{{ url_for('store', genre=key, q=search or None, sort=sort) }}" class="{{ 'active' if genre_filter == key }}">{{ icon }} {{ label }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="toolbar-right">
+        <form method="GET" action="{{ url_for('store') }}" class="search" role="search">
+            {% if genre_filter %}<input type="hidden" name="genre" value="{{ genre_filter }}">{% endif %}
+            {% if mine %}<input type="hidden" name="mine" value="1">{% endif %}
+            {% if on_sale %}<input type="hidden" name="sale" value="1">{% endif %}
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="text" name="q" placeholder="Поиск по названию и описанию…" value="{{ search }}" aria-label="Поиск игр">
+            <button type="submit" aria-label="Искать">Найти</button>
+        </form>
+        <form method="GET" action="{{ url_for('store') }}" class="sort-form">
+            {% for key, value in [('q', search), ('genre', genre_filter), ('mine', '1' if mine else None), ('sale', '1' if on_sale else None)] %}
+                {% if value %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}
+            {% endfor %}
+            <select name="sort" class="select select-compact" aria-label="Сортировка" data-autosubmit>
+                <option value="new" {{ 'selected' if sort == 'new' }}>Сначала новые</option>
+                <option value="popular" {{ 'selected' if sort == 'popular' }}>Популярные</option>
+                <option value="rating" {{ 'selected' if sort == 'rating' }}>По рейтингу</option>
+                <option value="price_asc" {{ 'selected' if sort == 'price_asc' }}>Сначала дешевле</option>
+                <option value="price_desc" {{ 'selected' if sort == 'price_desc' }}>Сначала дороже</option>
+                <option value="title" {{ 'selected' if sort == 'title' }}>По алфавиту</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<div class="results-line">
+    <span>Найдено <strong>{{ games|length }}</strong> игр{% if search %} по запросу «{{ search }}»{% endif %}</span>
+    {% if search or genre_filter or mine or on_sale %}
+    <a href="{{ url_for('store') }}" class="reset-link">Сбросить фильтры ×</a>
+    {% endif %}
+</div>
+
+<div class="store-layout">
+    <div class="grid">
+        {% for item in games %}
+        {% set g = item.obj %}
+        {% set price = item.price %}
+        <article class="card {{ 'card-owned' if item.owned }}">
+            <div class="cover" style="background-image: url('{{ g.cover_url }}')">
+                <a href="{{ url_for('game_detail', game_id=g.id) }}" class="cover-link" aria-label="Подробнее о {{ g.title }}"></a>
+                <div class="cover-top">
+                    <span class="badge">{{ item.badge }}</span>
+                    <div class="cover-actions">
+                        {% if item.is_new %}<span class="new-tag">NEW</span>{% endif %}
+                        {% if g.discount_percent > 0 %}<span class="discount">−{{ g.discount_percent }}%</span>{% endif %}
+                        <form method="POST" action="{{ url_for('toggle_favorite', game_id=g.id) }}" class="fav-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="next" value="{{ request.full_path }}">
+                            <button type="submit" class="fav-btn {{ 'is-fav' if item.favorite }}" title="В избранное" aria-label="В избранное">{{ '♥' if item.favorite else '♡' }}</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="cover-bottom">
+                    <span class="rating"><span class="star">★</span> {{ "%.1f"|format(item.rating) }} <small>({{ item.review_count }})</small></span>
+                    {% if item.launches %}<span class="plays">▶ {{ item.launches }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="meta">{{ g.genre }}</div>
+                <h3 class="card-title"><a href="{{ url_for('game_detail', game_id=g.id) }}">{{ g.title }}</a></h3>
+                <p class="card-desc">{{ g.description }}</p>
+
+                <div class="price-row" data-price="{{ price.discounted }}" data-tax="{{ "%.2f"|format(price.final - price.discounted) }}">
+                    <span class="price js-price">${{ "%.2f"|format(price.final) }}</span>
+                    {% if g.discount_percent > 0 %}<span class="old-price">${{ "%.2f"|format(price.base) }}</span>{% endif %}
+                    <span class="tax-note">с налогом</span>
+                </div>
+
+                {% if item.owned %}
+                <div class="owned-actions">
+                    <a href="{{ url_for('library') }}" class="btn btn-owned">✔ В библиотеке</a>
+                </div>
+                {% else %}
+                <form method="POST" action="{{ url_for('buy', game_id=g.id) }}" class="buy-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="next" value="{{ request.full_path }}">
+                    <div class="buy-options">
+                        <select name="payment_method" class="select select-small" aria-label="Способ оплаты">
+                            <option value="wallet">Кошелёк</option>
+                            <option value="card">Карта (демо)</option>
+                            <option value="crypto">USDT (демо)</option>
+                        </select>
+                        <label class="check"><input type="checkbox" name="apply_tax" class="js-tax" checked> +5%</label>
+                    </div>
+                    <button type="submit" class="btn btn-buy">Купить игру <span>→</span></button>
+                </form>
+                {% endif %}
+            </div>
+        </article>
+        {% else %}
+        <div class="empty-state">
+            <span>🕹️</span>
+            <h3>Ничего не нашлось</h3>
+            <p>Попробуйте изменить запрос или сбросить фильтры.</p>
+            <a href="{{ url_for('store') }}" class="btn btn-buy">Показать все игры</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <aside class="sidebar">
+        <section class="feed panel">
+            <div class="panel-head">
+                <h4>📡 Лента событий</h4>
+                <span class="live-dot">LIVE</span>
+            </div>
+            <ul>
+                {% for log in logs %}
+                <li>
+                    <time>{{ log.created_at }}</time>
+                    <p>{{ log.message }}</p>
+                </li>
+                {% else %}
+                <li><p>Пока тихо. Купите игру, чтобы начать!</p></li>
+            {% endfor %}
+            </ul>
+        </section>
+
+        <section class="panel side-achievements">
+            <h4>🏅 Ваши достижения</h4>
+            <p class="muted">Запускайте игры, собирайте коллекцию и открывайте новые значки.</p>
+            <a href="{{ url_for('achievements') }}" class="btn btn-outline">Открыть список →</a>
+        </section>
+
+        <section class="panel side-help">
+            <h4>ℹ️ Как это работает</h4>
+            <ol>
+                <li>Выберите игру и купите за бонусы.</li>
+                <li>Откройте библиотеку и нажмите «Играть».</li>
+                <li>Игра запустится отдельным окном Pygame.</li>
+            </ol>
+            <p class="muted">В игре: <kbd>Esc</kbd> — выход, <kbd>R</kbd> — новая партия.</p>
+        </section>
+    </aside>
+</div>
+{% endblock %}

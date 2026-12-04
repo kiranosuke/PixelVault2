@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d17">
+    <meta name="description" content="PixelVault — магазин и лаунчер мини-игр на Flask и Pygame">
+    <title>{% block title %}PixelVault — магазин мини-игр{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('pv-theme');
+                if (saved) document.documentElement.dataset.theme = saved;
+            } catch (e) { /* приватный режим */ }
+        })();
+    </script>
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{{ url_for('store') }}" class="brand" aria-label="PixelVault — на главную">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/>
+                        </linearGradient>
+                    </defs>
+                    <g fill="url(#bm)">
+                        <rect x="2" y="3" width="6" height="6" rx="1.5"/><rect x="24" y="3" width="6" height="6" rx="1.5"/>
+                        <rect x="2" y="10" width="6" height="6" rx="1.5"/><rect x="24" y="10" width="6" height="6" rx="1.5"/>
+                        <rect x="8" y="17" width="6" height="6" rx="1.5"/><rect x="18" y="17" width="6" height="6" rx="1.5"/>
+                        <rect x="13" y="24" width="6" height="6" rx="1.5"/>
+                    </g>
+                </svg>
+                <span class="brand-name">Pixel<b>Vault</b></span>
+            </a>
+
+            {% if username %}
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="{{ url_for('store') }}" class="{{ 'active' if request.endpoint == 'store' }}">Магазин</a>
+                <a href="{{ url_for('library') }}" class="{{ 'active' if request.endpoint == 'library' }}">Библиотека</a>
+                <a href="{{ url_for('achievements') }}" class="{{ 'active' if request.endpoint == 'achievements' }}">Достижения</a>
+                {% if is_admin %}
+                <a href="{{ url_for('admin') }}" class="{{ 'active' if request.endpoint in ['admin', 'edit_game_form'] }}">Админ</a>
+                {% endif %}
+            </nav>
+
+            <div class="user-area">
+                <span class="chip chip-wallet" title="Виртуальные бонусы">💰 ${{ "%.2f"|format(user_balance) }}</span>
+                <a href="{{ url_for('library') }}" class="chip chip-user" title="Ваша библиотека">
+                    <span class="avatar">{{ username[0]|upper }}</span>
+                    <span class="chip-name">{{ username }}</span>
+                    <small>{{ owned_count }} игр</small>
+                </a>
+                <button type="button" class="icon-btn" id="theme-toggle" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+                <a href="{{ url_for('logout') }}" class="btn-ghost">Выйти</a>
+            </div>
+            {% else %}
+            <div class="user-area">
+                <button type="button" class="icon-btn" id="theme-toggle" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+                <a href="{{ url_for('login') }}" class="btn-ghost">Войти</a>
+                <a href="{{ url_for('register') }}" class="btn btn-small">Регистрация</a>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="toasts" id="toasts">
+                {% for category, msg in messages %}
+                {% set icon = {'success': '✓', 'error': '!', 'info': 'i'}.get(category, 'i') %}
+                <div class="toast toast-{{ category }}" role="status">
+                    <span class="toast-icon">{{ icon }}</span>
+                    <span>{{ msg }}</span>
+                    <button type="button" class="toast-close" aria-label="Закрыть">×</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span><strong>PixelVault</strong> · учебный проект · Flask + SQLite + Pygame</span>
+            <span class="footer-links">
+                <a href="{{ url_for('store') }}">Магазин</a>
+                <a href="{{ url_for('achievements') }}">Достижения</a>
+                <a href="https://www.pygame.org/" target="_blank" rel="noopener">Pygame</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

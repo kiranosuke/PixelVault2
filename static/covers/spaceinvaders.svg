@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288" role="img" aria-label="Space Invaders">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#120b34"/><stop offset="0.55" stop-color="#1b1246"/><stop offset="1" stop-color="#04182f"/></linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="288" fill="url(#sbg)"/>
+  <rect width="512" height="288" fill="url(#halo)"/>
+  <g fill="#ffffff" opacity="0.55" shape-rendering="crispEdges">
+    <rect x="38" y="30" width="2" height="2"/><rect x="104" y="58" width="2" height="2"/><rect x="178" y="28" width="2" height="2"/>
+    <rect x="266" y="44" width="2" height="2"/><rect x="362" y="26" width="2" height="2"/><rect x="446" y="62" width="2" height="2"/>
+    <rect x="480" y="118" width="2" height="2"/><rect x="28" y="132" width="2" height="2"/>
+  </g>
+  <g shape-rendering="crispEdges" fill="#a78bfa">
+    <g transform="translate(90,86)"><rect x="6" y="0" width="12" height="6"/><rect x="0" y="6" width="24" height="12"/><rect x="6" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/></g>
+    <g transform="translate(148,86)"><rect x="6" y="0" width="12" height="6"/><rect x="0" y="6" width="24" height="12"/><rect x="6" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/></g>
+    <g transform="translate(206,86)"><rect x="6" y="0" width="12" height="6"/><rect x="0" y="6" width="24" height="12"/><rect x="6" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/></g>
+    <g transform="translate(264,86)"><rect x="6" y="0" width="12" height="6"/><rect x="0" y="6" width="24" height="12"/><rect x="6" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/></g>
+    <g transform="translate(322,86)"><rect x="6" y="0" width="12" height="6"/><rect x="0" y="6" width="24" height="12"/><rect x="6" y="18" width="6" height="6"/><rect x="18" y="18" width="6" height="6"/></g>
+  </g>
+  <g shape-rendering="crispEdges" fill="#38bdf8">
+    <g transform="translate(118,132)"><rect x="3" y="0" width="6" height="6"/><rect x="18" y="0" width="6" height="6"/><rect x="0" y="6" width="27" height="6"/><rect x="6" y="12" width="6" height="6"/><rect x="21" y="12" width="6" height="6"/></g>
+    <g transform="translate(176,132)"><rect x="3" y="0" width="6" height="6"/><rect x="18" y="0" width="6" height="6"/><rect x="0" y="6" width="27" height="6"/><rect x="6" y="12" width="6" height="6"/><rect x="21" y="12" width="6" height="6"/></g>
+    <g transform="translate(234,132)"><rect x="3" y="0" width="6" height="6"/><rect x="18" y="0" width="6" height="6"/><rect x="0" y="6" width="27" height="6"/><rect x="6" y="12" width="6" height="6"/><rect x="21" y="12" width="6" height="6"/></g>
+    <g transform="translate(292,132)"><rect x="3" y="0" width="6" height="6"/><rect x="18" y="0" width="6" height="6"/><rect x="0" y="6" width="27" height="6"/><rect x="6" y="12" width="6" height="6"/><rect x="21" y="12" width="6" height="6"/></g>
+  </g>
+  <g shape-rendering="crispEdges" fill="#34d399">
+    <rect x="92" y="196" width="9" height="9"/><rect x="106" y="196" width="9" height="9"/><rect x="120" y="196" width="9" height="9"/>
+    <rect x="92" y="205" width="30" height="9"/><rect x="99" y="214" width="16" height="9"/>
+    <rect x="382" y="196" width="9" height="9"/><rect x="396" y="196" width="9" height="9"/><rect x="410" y="196" width="9" height="9"/>
+    <rect x="382" y="205" width="30" height="9"/><rect x="389" y="214" width="16" height="9"/>
+  </g>
+  <rect x="256" y="164" width="4" height="38" fill="#fde047"/>
+  <path d="M238 248 L274 248 L282 266 L230 266 Z" fill="#22d3ee" stroke="#a5f3fc" stroke-width="2"/>
+  <rect x="252" y="254" width="8" height="8" fill="#ffffff"/>
+  <text x="256" y="52" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="37" font-weight="800" letter-spacing="3" fill="#ffffff">SPACE INVADERS</text>
+  <text x="256" y="280" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="4" fill="#a78bfa">DEFEND THE GALAXY</text>
+</svg>
